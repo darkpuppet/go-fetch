@@ -29,8 +29,12 @@ jobs:
         include:
           - name: app
             directory: .
+            omit: --omit=dev
+          - name: pwa
+            directory: src-pwa
           - name: functions
             directory: functions
+            omit: --omit=dev
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -40,9 +44,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Audit production dependencies
+      - name: Audit dependencies
         working-directory: ${{ matrix.directory }}
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --audit-level=high ${{ matrix.omit }}
 
   firebase-rules:
     name: Firebase security rules

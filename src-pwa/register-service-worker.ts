@@ -8,7 +8,7 @@ function notifyUpdateAvailable(registration: ServiceWorkerRegistration) {
   );
 }
 
-register(process.env.SERVICE_WORKER_FILE, {
+register(import.meta.env.QUASAR_SERVICE_WORKER_FILE, {
   ready(/* registration */) {
     // Service worker is active.
   },

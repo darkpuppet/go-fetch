@@ -30,7 +30,7 @@ This is a standard Quasar CLI project:
 
 ## Getting started
 
-Prerequisites: Node.js (an even-numbered LTS such as 22) and npm. No Python runtime, Python packages, or Python scripts are required by this application.
+Prerequisites: Node.js 22.22 or later in the Node 22 line (to match CI and Cloud Functions) and npm. No Python runtime, Python packages, or Python scripts are required by this application.
 
 ```bash
 npm install
