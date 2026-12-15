@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [develop, main]
   schedule:
     - cron: '23 5 * * 1'
   workflow_dispatch:
