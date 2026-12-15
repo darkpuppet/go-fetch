@@ -11,7 +11,7 @@
     "build:spa": "quasar build",
     "typecheck": "vue-tsc --noEmit",
     "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore,storage --project demo-go-fetch \"node --test --test-concurrency=1 tests/security/rules.test.mjs\"",
-    "test:audit": "npm audit --omit=dev --audit-level=high && npm audit --prefix functions --omit=dev --audit-level=high",
+    "test:audit": "npm audit --omit=dev --audit-level=high && npm audit --prefix src-pwa --audit-level=high && npm audit --prefix functions --omit=dev --audit-level=high",
     "menu": "node scripts/run-interactive.mjs",
     "go": "node scripts/run-interactive.mjs",
     "deploy": "node scripts/deploy-interactive.mjs",
@@ -28,7 +28,7 @@
     "functions:build:watch": "npm run build:watch --prefix functions",
     "seed:trucks": "node scripts/seed-food-trucks.mjs",
     "grant-admin": "node scripts/grant-admin.mjs",
-    "postinstall": "quasar prepare"
+    "postinstall": "npm ci --prefix src-pwa && quasar prepare"
   },
   "repository": {
     "type": "git",
@@ -54,7 +54,6 @@
     "libphonenumber-js": "^1.13.6",
     "pinia": "^3.0.4",
     "quasar": "^2.20.0",
-    "register-service-worker": "^1.7.2",
     "vue": "^3.5.38",
     "vue-router": "^5.1.0"
   },
@@ -63,7 +62,7 @@
     "@emnapi/runtime": "^1.11.1",
     "@firebase/rules-unit-testing": "^5.0.2",
     "@inquirer/prompts": "^8.5.2",
-    "@quasar/app-vite": "^2.6.2",
+    "@quasar/app-vite": "^3.10.4",
     "@quasar/cli": "^5.0.1",
     "@types/google.maps": "^3.58.1",
     "@types/node": "^25.9.3",
@@ -72,8 +71,7 @@
     "sass": "^1.100.0",
     "sass-embedded": "^1.100.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.4",
-    "workbox-build": "^7.4.1"
+    "vue-tsc": "^3.3.4"
   },
   "overrides": {
     "nanoid": "3.3.18",
@@ -81,6 +79,6 @@
     "@grpc/grpc-js": "1.14.6"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22.22.0 || ^24 || ^26 || ^28 || ^30"
   }
 }

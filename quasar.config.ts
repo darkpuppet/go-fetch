@@ -1,8 +1,8 @@
 import { fileURLToPath } from 'node:url';
 
-import { defineConfig } from '@quasar/app-vite/wrappers';
+import { defineConfig } from '#q-app';
 
-export default defineConfig(() => {
+export default defineConfig(({ dev }) => {
   return {
     boot: ['init', 'pwa-update'],
 
@@ -10,7 +10,27 @@ export default defineConfig(() => {
 
     extras: ['material-icons'],
 
+    sourceFiles: {
+      pwaRegisterServiceWorker: 'src-pwa/register-service-worker'
+    },
+
     build: {
+      env: {
+        clientPrefix: 'VITE_',
+        file: dev
+          ? ['.env.development', '.env.development.local']
+          : ['.env.production', '.env.production.local'],
+        filter(defines) {
+          // Preserve Vite's string values for the app's public configuration.
+          for (const [key, value] of Object.entries(defines)) {
+            if (key.startsWith('import.meta.env.VITE_') && !value.startsWith('"')) {
+              defines[key] = JSON.stringify(value);
+            }
+          }
+          return defines;
+        }
+      },
+
       target: {
         browser: ['es2022', 'firefox115', 'chrome115', 'safari14'],
         node: 'node22'
@@ -21,6 +41,7 @@ export default defineConfig(() => {
         vueShim: true
       },
 
+      vueOptionsAPI: true,
       vueRouterMode: 'history',
 
       alias: {

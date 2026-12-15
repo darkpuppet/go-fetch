@@ -1,4 +1,4 @@
-import { defineBoot } from '#q-app/wrappers';
+import { defineBoot } from '#q-app';
 import { Dialog } from 'quasar';
 
 type PwaUpdateEvent = CustomEvent<{ registration: ServiceWorkerRegistration }>;

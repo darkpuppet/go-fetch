@@ -1,4 +1,4 @@
-import { defineBoot } from '#q-app/wrappers';
+import { defineBoot } from '#q-app';
 import { Notify } from 'quasar';
 
 import { isFirebaseConfigured } from '../services/firebase';
